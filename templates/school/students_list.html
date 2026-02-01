@@ -1,0 +1,22 @@
+{% extends "school/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+  {% for student in students %}
+    <div class="card mb-3 p-3">
+      <h5>{{ student.name }}</h5>
+      <p>Группа: {{ student.group }}</p>
+
+      <div>
+        <strong>Учителя:</strong>
+        {% for teacher in student.teachers.all %}
+          <p>{{ teacher.name }}: {{ teacher.subject }}</p>
+        {% empty %}
+          <p>Нет учителей</p>
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
